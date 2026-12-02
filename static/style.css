@@ -1,0 +1,139 @@
+/* Bootstrap cuida da estrutura; este CSS dá identidade ao exemplo. */
+
+body {
+    background: #f3f7f4;
+    color: #203d36;
+}
+
+.container {
+    max-width: 1100px;
+}
+
+.marca {
+    color: #155d56;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 750;
+}
+
+.marca span {
+    font-weight: 400;
+}
+
+.marca b {
+    margin-left: 9px;
+    font-size: 11px;
+    background: #e6f0e8;
+    padding: 5px 8px;
+    border-radius: 20px;
+}
+
+.etiqueta,
+.passo {
+    color: #688274;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -1.3px;
+}
+
+h1 span {
+    color: #369b7c;
+}
+
+.card {
+    border: 1px solid #dfe8df;
+    border-radius: 17px;
+    box-shadow: 0 5px 25px #1b503705;
+}
+
+.form-control {
+    min-height: 43px;
+    border-color: #d8e2d9;
+}
+
+.form-control:focus {
+    border-color: #4b9b79;
+    box-shadow: 0 0 0 3px #4b9b791c;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-success {
+    background: #155d56;
+    border-color: #155d56;
+    padding: 11px;
+}
+
+.btn-success:hover {
+    background: #104c46;
+    border-color: #104c46;
+}
+
+.badge {
+    background: #e6f0e8;
+    color: #155d56;
+    padding: 9px 12px;
+}
+
+.table th {
+    color: #75867c;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.table td {
+    padding: 15px 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.table td:first-child {
+    font-weight: 600;
+}
+
+.fluxo {
+    background: #e6eee1;
+    border-radius: 14px;
+    color: #315a45;
+    font-size: 14px;
+}
+
+@media (max-width: 575px) {
+    .table thead {
+        display: none;
+    }
+
+    .table tr {
+        display: block;
+        padding: 10px 0;
+        border-bottom: 1px solid #e3e8df;
+    }
+
+    .table td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border: 0;
+        padding: 5px 0;
+    }
+
+    .table td::before {
+        content: attr(data-label);
+        color: #75867c;
+        font-weight: 400;
+    }
+
+    .fluxo p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+}

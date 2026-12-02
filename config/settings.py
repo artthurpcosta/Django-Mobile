@@ -6,19 +6,36 @@ SECRET_KEY = 'django-insecure-chave-didatica-apenas-para-aula-local'
 DEBUG = True
 
 ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
-INSTALLED_APPS = ["django.contrib.staticfiles", "alunos"]
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "alunos",
+]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
 TEMPLATES = [{
     "BACKEND": "django.template.backends.django.DjangoTemplates",
-    "DIRS": [BASE_DIR / "Templates"],
-
+    "DIRS": [BASE_DIR / "templates"],
     "APP_DIRS": True,
+    "OPTIONS": {
+        "context_processors": [
+            "django.template.context_processors.request",
+            "django.contrib.auth.context_processors.auth",
+            "django.contrib.messages.context_processors.messages",
+        ],
+    },
 }]
 
 DATABASES = {"default": {
@@ -27,7 +44,7 @@ DATABASES = {"default": {
 }}
 
 STATIC_URL = "static/"
-STATICFILES_DIRS = [BASE_DIR / "Static"]
+STATICFILES_DIRS = [BASE_DIR / "static"]
 LANGUAGE_CODE = "pt-br"
 TIME_ZONE = "America/Araguaina"
 USE_TZ = True

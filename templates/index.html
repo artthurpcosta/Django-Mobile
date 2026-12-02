@@ -1,0 +1,131 @@
+{% load static %}
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>EscolaFlow | Primeira integração</title>
+
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <script src="{% static 'app.js' %}" defer></script>
+</head>
+<body>
+    <header class="border-bottom bg-white">
+        <div class="container py-3 d-flex justify-content-between align-items-center">
+            <a href="/" class="marca">
+                Escola<span>Flow</span><b>mini</b>
+            </a>
+            <span class="small text-secondary">Laboratório web</span>
+        </div>
+    </header>
+
+    <main class="container py-4 py-md-5">
+        <p class="etiqueta">DESENVOLVIMENTO MOBILE</p>
+        <h1>Sua primeira integração<span>.</span></h1>
+        <p class="text-secondary mb-4">
+            Cadastre um aluno e veja os dados chegarem ao banco.
+        </p>
+
+        <div id="mensagem" class="alert" role="status" hidden></div>
+
+        <div class="row g-4">
+            <section class="col-lg-4" aria-labelledby="titulo-form">
+                <div class="card p-4 h-100">
+                    <span class="passo">01 / CADASTRAR</span>
+                    <h2 id="titulo-form" class="h4 mt-2 mb-4">Novo aluno</h2>
+
+                    <form id="formulario">
+                        {% csrf_token %}
+
+                        <label for="nome" class="form-label">Nome</label>
+                        <input
+                            id="nome"
+                            class="form-control mb-3"
+                            maxlength="80"
+                            required
+                        >
+
+                        <label for="turma" class="form-label">Turma</label>
+                        <input
+                            id="turma"
+                            class="form-control mb-3"
+                            maxlength="30"
+                            placeholder="Ex.: 1º A"
+                            required
+                        >
+
+                        <label for="nota" class="form-label">Nota</label>
+                        <input
+                            id="nota"
+                            class="form-control"
+                            type="number"
+                            min="0"
+                            max="10"
+                            step="0.01"
+                            required
+                        >
+
+                        <p class="small text-secondary mt-2 mb-4">
+                            Uma nota de exemplo, entre 0 e 10.
+                        </p>
+
+                        <button
+                            id="salvar"
+                            class="btn btn-success w-100"
+                            type="submit"
+                        >
+                            Cadastrar aluno
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="col-lg-8" aria-labelledby="titulo-lista">
+                <div class="card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <span class="passo">02 / ACOMPANHAR</span>
+                            <h2 id="titulo-lista" class="h4 mt-2">
+                                Alunos cadastrados
+                            </h2>
+                        </div>
+                        <span id="total" class="badge rounded-pill">0 alunos</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Turma</th>
+                                    <th>Nota</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="vazio" class="text-secondary py-4 text-center">
+                        Carregando alunos...
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <aside class="fluxo mt-4 p-3 p-md-4" aria-label="Tecnologias integradas">
+            <strong>O caminho dos dados</strong>
+            <p class="mb-0 mt-2">
+                HTML + Bootstrap → JavaScript + API → Django + SQLite
+            </p>
+        </aside>
+
+        <p class="small text-secondary mt-3">
+            Exemplo didático local. Use dados fictícios.
+        </p>
+    </main>
+</body>
+</html>
